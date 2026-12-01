@@ -1,4 +1,4 @@
-# Hot Together — v0.2.0
+# Hot Together — v0.3.0
 
 A browser-first life RPG about building a future together on a tropical coast. Start at $0, pursue story opportunities, master skills, develop a relationship, collect vehicles and properties, and build a business empire.
 
@@ -19,9 +19,15 @@ Start in Story with A clean slate. Choose a first contract, explore the map, the
 - Seven locations, nine repeatable contracts, permanent income/reputation progression.
 - All actions, saves and content run locally; no background tasks, network calls, or telemetry.
 
+## Vice Stories
+- Seven multi-scene episodes featuring recurring characters and distinct voices: Brian, Cal, Boobie, Lucia, and original rivals Darius Vale and Silas Mercer. Eva Cruz is an unlockable racing contact.
+- Choices persist in save files and influence later dialogue in selected episodes. Final episode choices grant different permanent contract bonuses.
+- Four sector-based racing courses. Choose acceleration, braking, or precision at each sector; vehicle quality and driving mastery affect results. Best bronze/silver/gold medals are permanently retained.
+- Existing v1 and v2 saves continue to load; incomplete episodes and races can be resumed.
+
 ## Verification
 
-The v0.2 update was checked with 22 JavaScript assertions in a simulated DOM, covering starting balance, choices, paid work, skill caps, no stat decay, business upgrades, passive payouts, old-save migration, invalid-save rejection, and story unlocks. Real-browser layout, accessibility, balance, and comprehensive playthrough testing remain outstanding.
+The v0.2 update was checked with 22 JavaScript assertions in a simulated DOM, covering starting balance, choices, paid work, skill caps, no stat decay, business upgrades, passive payouts, old-save migration, invalid-save rejection, and story unlocks. A further 19 assertions during v0.3 development covered episode progression, duplicate reward protection, save compatibility, racing medals, permanent perks, remembered dialogue and new view rendering. Real-browser layout, accessibility, balance, and comprehensive playthrough testing remain outstanding.
 
 ## Development
 

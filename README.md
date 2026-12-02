@@ -1,4 +1,4 @@
-# Hot Together — v0.5.0-dev · Partners in crime
+# Hot Together — v0.6.0-dev · Coastal pursuits
 
 **Development build, not a finished release.** See [release acceptance criteria](docs/RELEASE-GATE.md). Ten linked duo operations now lead toward the family finale. Run `node tests/regression.cjs` for the manual regression suite.
 
@@ -23,6 +23,9 @@ Start in Story with A clean slate. Choose a first contract, explore the map, the
 - Arbitrary-precision wallet; three family finale chapters with Tomas, five family memories and continued passive income after retirement.
 - Android source package: see [Android build](android/README.md). No APK has been compiled or device-tested.
 
+## Coastal pursuits
+Six original closed-course real-time arcade routes with manual lane controls or assisted driving. Best medals generate permanent passive income; replay rewards remain available. Garage supports selecting owned cars, permanent three-stage engine and handling upgrades and six paint colors. Interactive schematic map. Canvas perspective rendering is procedural, not production 3D. Foreground-only animation; switching tabs cancels an active run without losing earned rewards.
+
 ## Vice Stories
 - Seven multi-scene episodes featuring recurring characters and distinct voices: Brian, Cal, Boobie, Lucia, and original rivals Darius Vale and Silas Mercer. Eva Cruz is an unlockable racing contact.
 - Choices persist in save files and influence later dialogue in selected episodes. Final episode choices grant different permanent contract bonuses.
@@ -30,6 +33,8 @@ Start in Story with A clean slate. Choose a first contract, explore the map, the
 - Existing v1 and v2 saves continue to load; incomplete episodes and races can be resumed.
 
 ## Verification
+
+v0.6: 151 simulated regression assertions passed, covering existing campaign/family path, all six driving routes, upgrades, manual/assisted results, income, replay, pause and save migration. Real browser and device tests remain pending.
 
 v0.4 simulated DOM assertions checked permanent income, exact large balances, fractional accrual, rollback, duplicate prevention, save roundtrip and all 13 views. See [implementation and visual targets](docs/ANDROID-ULTIMATE.md).
 

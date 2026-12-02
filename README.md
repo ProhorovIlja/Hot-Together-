@@ -1,4 +1,4 @@
-# Hot Together — v0.3.0
+# Hot Together — v0.4.0 · Endless Together
 
 A browser-first life RPG about building a future together on a tropical coast. Start at $0, pursue story opportunities, master skills, develop a relationship, collect vehicles and properties, and build a business empire.
 
@@ -10,14 +10,16 @@ Start in Story with A clean slate. Choose a first contract, explore the map, the
 
 ## Permanent progression rules
 
-- Six skills and five relationship attributes cap at 100 and never decay.
+- All six character skills start and remain at 100. Five relationship attributes progress permanently.
 - No hunger, energy, stress, forced maintenance, bills, or real-time waits.
 - Nine businesses each have five permanent upgrade levels. Every upgrade doubles daily income.
-- Passive income accrues only as simulated game time advances, including optional 1/7/30-day skips.
+- Completed story chapters, contracts, episodes and racing medals permanently generate income in addition to business revenue. Real elapsed time is settled on return or interaction, with optional simulated day skips. No background processing.
 - Six vehicles and five properties are permanently owned after purchase.
 - Eighteen one-time story chapters with two choices each, eight distinct relationship memories, four relationship milestones and ten achievements.
 - Seven locations, nine repeatable contracts, permanent income/reputation progression.
 - All actions, saves and content run locally; no background tasks, network calls, or telemetry.
+- Arbitrary-precision wallet; three family finale chapters with Tomas, five family memories and continued passive income after retirement.
+- Android source package: see [Android build](android/README.md). No APK has been compiled or device-tested.
 
 ## Vice Stories
 - Seven multi-scene episodes featuring recurring characters and distinct voices: Brian, Cal, Boobie, Lucia, and original rivals Darius Vale and Silas Mercer. Eva Cruz is an unlockable racing contact.
@@ -26,6 +28,8 @@ Start in Story with A clean slate. Choose a first contract, explore the map, the
 - Existing v1 and v2 saves continue to load; incomplete episodes and races can be resumed.
 
 ## Verification
+
+v0.4 simulated DOM assertions checked permanent income, exact large balances, fractional accrual, rollback, duplicate prevention, save roundtrip and all 13 views. See [implementation and visual targets](docs/ANDROID-ULTIMATE.md).
 
 The v0.2 update was checked with 22 JavaScript assertions in a simulated DOM, covering starting balance, choices, paid work, skill caps, no stat decay, business upgrades, passive payouts, old-save migration, invalid-save rejection, and story unlocks. A further 19 assertions during v0.3 development covered episode progression, duplicate reward protection, save compatibility, racing medals, permanent perks, remembered dialogue and new view rendering. Real-browser layout, accessibility, balance, and comprehensive playthrough testing remain outstanding.
 

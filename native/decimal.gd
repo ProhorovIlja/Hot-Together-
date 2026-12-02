@@ -61,3 +61,17 @@ static func div_small(a: String,b: int) -> Array:
 
 static func projection(a: String) -> int:
 	return 9007199254740991 if compare(a,"9007199254740991")>0 else a.to_int()
+
+static func subtract(a: String,b: String) -> String:
+	assert(compare(a,b)>=0)
+	var result:=""
+	var borrow:=0
+	for k in range(a.length()):
+		var x:=a.unicode_at(a.length()-1-k)-48-borrow
+		var y:=b.unicode_at(b.length()-1-k)-48 if k<b.length() else 0
+		borrow=0
+		if x<y:
+			x+=10
+			borrow=1
+		result=str(x-y)+result
+	return norm(result)

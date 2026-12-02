@@ -611,5 +611,291 @@
     "villa",
     "penthouse",
     "island"
-  ]
+  ],
+  "shop": {
+    "businesses": [
+      {
+        "id": "vending",
+        "name": "Vending route",
+        "cost": 1200,
+        "income": 120
+      },
+      {
+        "id": "rental",
+        "name": "Tool rental",
+        "cost": 6500,
+        "income": 650
+      },
+      {
+        "id": "wash",
+        "name": "Car wash",
+        "cost": 24000,
+        "income": 2100
+      },
+      {
+        "id": "garage",
+        "name": "Custom garage",
+        "cost": 65000,
+        "income": 5500
+      },
+      {
+        "id": "apartments",
+        "name": "Rental building",
+        "cost": 180000,
+        "income": 14000
+      },
+      {
+        "id": "club",
+        "name": "Nightclub",
+        "cost": 420000,
+        "income": 32000
+      },
+      {
+        "id": "marina",
+        "name": "Luxury marina",
+        "cost": 950000,
+        "income": 70000
+      },
+      {
+        "id": "resort",
+        "name": "Island resort",
+        "cost": 3000000,
+        "income": 210000
+      },
+      {
+        "id": "tower",
+        "name": "Vice waterfront tower",
+        "cost": 10000000,
+        "income": 650000
+      }
+    ],
+    "homes": [
+      {
+        "id": "apartment",
+        "name": "City apartment",
+        "cost": 8500
+      },
+      {
+        "id": "house",
+        "name": "Coastal house",
+        "cost": 45000
+      },
+      {
+        "id": "villa",
+        "name": "Waterfront villa",
+        "cost": 220000
+      },
+      {
+        "id": "penthouse",
+        "name": "Skyline penthouse",
+        "cost": 1200000
+      },
+      {
+        "id": "island",
+        "name": "Private island estate",
+        "cost": 8500000
+      }
+    ],
+    "cars": [
+      {
+        "id": "bike",
+        "name": "Custom bicycle",
+        "cost": 100,
+        "speed": 1.15
+      },
+      {
+        "id": "compact",
+        "name": "Street compact",
+        "cost": 2200,
+        "speed": 1.4
+      },
+      {
+        "id": "coupe",
+        "name": "Sunset sport coupe",
+        "cost": 16000,
+        "speed": 1.8
+      },
+      {
+        "id": "luxury",
+        "name": "Grand touring car",
+        "cost": 68000,
+        "speed": 2.1
+      },
+      {
+        "id": "super",
+        "name": "V12 supercar",
+        "cost": 240000,
+        "speed": 2.5
+      },
+      {
+        "id": "hyper",
+        "name": "Limited hypercar",
+        "cost": 1800000,
+        "speed": 3
+      }
+    ]
+  },
+  "dates": [
+    {
+      "id": "talk",
+      "name": "Talk about the future",
+      "cost": 0,
+      "time": 20,
+      "loc": "home",
+      "gain": {
+        "trust": 8,
+        "respect": 6,
+        "partnership": 5
+      },
+      "line": "I don't need you to have all the answers. I need us to make the decisions together."
+    },
+    {
+      "id": "walk",
+      "name": "Sunset beach walk",
+      "cost": 0,
+      "time": 45,
+      "loc": "beach",
+      "gain": {
+        "affection": 9,
+        "chemistry": 8,
+        "trust": 4
+      },
+      "line": "No rush, no noise. Just you and me for a while."
+    },
+    {
+      "id": "boat",
+      "name": "Take a boat out together",
+      "cost": 90,
+      "time": 90,
+      "loc": "marina",
+      "gain": {
+        "affection": 10,
+        "chemistry": 10,
+        "partnership": 5
+      },
+      "line": "You know what? We should do this more often."
+    },
+    {
+      "id": "dinner",
+      "name": "Dinner and dancing",
+      "cost": 125,
+      "time": 120,
+      "loc": "city",
+      "gain": {
+        "affection": 11,
+        "chemistry": 12,
+        "respect": 4
+      },
+      "line": "Look at us. A little trouble, a little class."
+    },
+    {
+      "id": "build",
+      "name": "Build something together",
+      "cost": 0,
+      "time": 60,
+      "loc": "industrial",
+      "gain": {
+        "respect": 10,
+        "partnership": 12,
+        "trust": 6
+      },
+      "line": "Don't just tell me your plan. Give me a wrench."
+    },
+    {
+      "id": "road",
+      "name": "Late-night coastal drive",
+      "cost": 0,
+      "time": 60,
+      "loc": "beach",
+      "car": true,
+      "gain": {
+        "chemistry": 12,
+        "trust": 6,
+        "affection": 6
+      },
+      "line": "Keep driving. I don't want this night to end yet."
+    },
+    {
+      "id": "roof",
+      "name": "Private rooftop evening",
+      "cost": 800,
+      "time": 90,
+      "loc": "hills",
+      "gain": {
+        "affection": 15,
+        "chemistry": 12,
+        "partnership": 8
+      },
+      "line": "Remember when we had nothing but a borrowed room?"
+    },
+    {
+      "id": "island",
+      "name": "Island getaway",
+      "cost": 2500,
+      "time": 180,
+      "loc": "islands",
+      "gain": {
+        "affection": 16,
+        "trust": 12,
+        "respect": 10,
+        "chemistry": 16,
+        "partnership": 12
+      },
+      "line": "We built this. Now let's decide what comes next."
+    }
+  ],
+  "familyEvents": [
+    {
+      "id": "morning",
+      "name": "Breakfast with Tomas",
+      "line": "Lucia: He gets that smile from you."
+    },
+    {
+      "id": "beach",
+      "name": "A family day at the beach",
+      "line": "Tomas: Can we come back tomorrow?"
+    },
+    {
+      "id": "birthday",
+      "name": "Tomas's birthday",
+      "line": "Lucia: This is the life I wanted."
+    },
+    {
+      "id": "trip",
+      "name": "Take the family on holiday",
+      "line": "Jason: No deadlines. Just us."
+    },
+    {
+      "id": "home",
+      "name": "An evening at home",
+      "line": "Lucia: We finally have all the time in the world."
+    }
+  ],
+  "milestones": [
+    {
+      "name": "Make it official",
+      "line": "Yeah. You and me. Let's make it official."
+    },
+    {
+      "name": "Move in together",
+      "line": "No more borrowed rooms. We're home."
+    },
+    {
+      "name": "Propose to Lucia",
+      "line": "Of course, Jason. You really thought I'd say no?"
+    },
+    {
+      "name": "Get married",
+      "line": "Whatever comes next, we face it together."
+    }
+  ],
+  "places": {
+    "home": 0,
+    "marina": 0,
+    "city": 0,
+    "beach": 0,
+    "industrial": 0,
+    "hills": 10000,
+    "islands": 250000
+  }
 }

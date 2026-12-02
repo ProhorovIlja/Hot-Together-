@@ -4,3 +4,6 @@ The native Godot scene now consumes a catalog extracted from the browser game (1
 Godot FileDialog import/export is provided, but Android storage access, browser full-schema roundtrips, graphics, navigation, Android build, native tests and device QA have not been executed. The validator covers fields used by the native economy, not every browser-only field. Native campaign choices are exposed via Together and Alternative decision, while the existing browser activities and family finale remain browser-only. No background processing or scheduled jobs.
 
 Manual tests: godot --headless --path native --script res://tests/ledger_test.gd. Native geometry is still procedural and not production art. No release.
+
+## Native empire and family integration
+Native source now includes purchasing all existing businesses, homes and cars, five-stage business income progression, eight shared dates, four relationship milestones, legacy and three family finale chapters with Tomas, five family memories and family trust income. These are currently menu interactions in the native scene, not animated cinematic scenes. Shared browser catalog and save version remain v5. Native tests expanded but not run. The manual-only GitHub workflow example remains inactive.

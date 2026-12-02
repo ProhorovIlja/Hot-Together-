@@ -120,8 +120,17 @@ func restore(data: Variant) -> bool:
 	for key in ["businesses","cars","homes","farmed","log","memories","awards","familyMemories"]:
 		if not data[key] is Array:
 			return false
-	if not data["quote"] is String:
+	if not data["quote"] is String or not data["location"] is String or not catalog["places"].has(data["location"]):
 		return false
+	for key in ["cars","homes","businesses","farmed","memories","familyMemories"]:
+		var seen: Dictionary={}
+		for id in data[key]:
+			if not id is String or seen.has(id):
+				return false
+			seen[id]=true
+	for item in data["log"]:
+		if not item is String:
+			return false
 	for key in catalog["initial"]["bonds"]:
 		if not whole(data["bonds"].get(key),0,100):
 			return false
@@ -188,3 +197,137 @@ func load_local() -> bool:
 	if file==null or file.get_length()>100000:
 		return false
 	return restore(JSON.parse_string(file.get_as_text()))
+
+func spend(amount:int) -> bool:
+	if amount<0 or D.compare(state["wallet"],str(amount))<0:
+		return false
+	state["wallet"]=D.subtract(state["wallet"],str(amount))
+	sync()
+	return true
+
+func shop_item(group:String,id:String) -> Dictionary:
+	if not catalog["shop"].has(group):
+		return {}
+	for item in catalog["shop"][group]:
+		if item["id"]==id:
+			return item
+	return {}
+
+func buy(group:String,id:String,now:int) -> bool:
+	var item:=shop_item(group,id)
+	if item.is_empty() or id in state[group]:
+		return false
+	settle(now)
+	if not spend(int(item["cost"])):
+		return false
+	state[group].append(id)
+	if group=="businesses":
+		state["levels"][id]=1
+	return true
+
+func upgrade(id:String,now:int) -> bool:
+	var item:=shop_item("businesses",id)
+	if item.is_empty() or not id in state["businesses"]:
+		return false
+	var level:int=int(state["levels"].get(id,1))
+	if level>=5:
+		return false
+	settle(now)
+	if not spend(int(item["cost"])*level):
+		return false
+	state["levels"][id]=level+1
+	return true
+
+func skip_days(days:int,now:int) -> bool:
+	if not days in [1,7,30]:
+		return false
+	if int(state["minutes"])+days*1440>1000000000000:
+		return false
+	settle(now)
+	credit(D.mul_small(str(days),income()))
+	state["minutes"]=int(state["minutes"])+days*1440
+	return true
+
+func date_ready(item:Dictionary) -> bool:
+	return D.compare(state["earned"],str(int(catalog["places"][item["loc"]])))>=0 and D.compare(state["wallet"],str(int(item["cost"])))>=0 and (not item.get("car",false) or not state["cars"].is_empty())
+
+func shared_date(id:String,now:int) -> bool:
+	for item in catalog["dates"]:
+		if item["id"]!=id:
+			continue
+		settle(now)
+		if not date_ready(item) or not spend(int(item["cost"])):
+			return false
+		for key in item["gain"]:
+			state["bonds"][key]=mini(100,int(state["bonds"][key])+int(item["gain"][key]))
+		if not id in state["memories"]:
+			state["memories"].append(id)
+		state["quote"]=item["line"]
+		return true
+	return false
+
+func all_bonds() -> bool:
+	for key in catalog["initial"]["bonds"]:
+		if int(state["bonds"][key])!=100:
+			return false
+	return true
+
+func milestone_ready() -> bool:
+	var b: Dictionary=state["bonds"]
+	match int(state["stage"]):
+		0: return b["affection"]>=60 and b["trust"]>=55
+		1: return not state["homes"].is_empty() and b["partnership"]>=60
+		2: return b["affection"]>=90 and b["trust"]>=90 and b["chemistry"]>=80
+		3: return all_bonds()
+	return false
+
+func relationship_milestone(now:int) -> bool:
+	if not milestone_ready():
+		return false
+	settle(now)
+	state["quote"]=catalog["milestones"][int(state["stage"])]["line"]
+	state["stage"]=int(state["stage"])+1
+	return true
+
+func legacy_ready() -> bool:
+	return "tower" in state["businesses"] and all_bonds() and not state["completed"].has("legacy")
+
+func legacy(now:int) -> bool:
+	if not legacy_ready():
+		return false
+	settle(now)
+	state["completed"]["legacy"]=0
+	credit("2000000")
+	state["quote"]="We did it our way. And we're not finished."
+	return true
+
+func family_ready() -> bool:
+	if int(state["family"])>=3:
+		return false
+	if int(state["family"])==0:
+		return completed==campaign().size() and state["completed"].has("legacy") and int(state["stage"])==4 and not state["homes"].is_empty()
+	return true
+
+func family_next(now:int) -> bool:
+	if not family_ready():
+		return false
+	settle(now)
+	var index:int=int(state["family"])
+	var rewards:=["2000000","1000000","0"]
+	var lines:=["One final deal. Then we walk away together.","Nobody gets to decide our future anymore.","Look at him, Jason. We made it."]
+	credit(rewards[index])
+	state["family"]=index+1
+	state["quote"]=lines[index]
+	return true
+
+func family_memory(id:String,now:int) -> bool:
+	if int(state["family"])!=3:
+		return false
+	for event in catalog["familyEvents"]:
+		if event["id"]==id:
+			settle(now)
+			if not id in state["familyMemories"]:
+				state["familyMemories"].append(id)
+			state["quote"]=event["line"]
+			return true
+	return false

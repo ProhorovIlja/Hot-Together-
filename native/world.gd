@@ -11,6 +11,7 @@ var status: Label
 var balance: Label
 var controls: Array[Button] = []
 var interaction: Button
+var life_window: Window
 var save_blocked := false
 var message := ""
 
@@ -185,6 +186,8 @@ func build_hud() -> void:
 	transfer.pressed.connect(open_import)
 	var export_button := make_button(top,"Export shared save")
 	export_button.pressed.connect(open_export)
+	var life_button := make_button(top,"Empire & family")
+	life_button.pressed.connect(open_life)
 
 func switch_partner() -> void:
 	ledger.settle(now())
@@ -201,8 +204,11 @@ func refresh() -> void:
 	else:
 		marker.visible = false
 		objective.text = "All ten partner operations complete"
-	status.text = message
-	balance.text = "$"+str(ledger.cash)+"  •  $"+str(ledger.income())+"/day"
+	status.text = message.substr(0,150)
+	var shown:String=ledger.cash
+	if shown.length()>22:
+		shown=shown.substr(0,8)+"… ("+str(shown.length())+" digits)"
+	balance.text = "$"+shown+"  •  $"+str(ledger.income())+"/day"
 
 func interact(choice:int=0) -> void:
 	if ledger.completed >= ledger.campaign().size():
@@ -220,7 +226,7 @@ func interact(choice:int=0) -> void:
 	refresh()
 
 func _physics_process(delta: float) -> void:
-	if pair.size()!=2 or controls.size()!=4:
+	if pair.size()!=2 or controls.size()!=4 or is_instance_valid(life_window):
 		return
 	var direction := Vector3.ZERO
 	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT) or controls[0].button_pressed:
@@ -309,3 +315,86 @@ func open_export() -> void:
 	)
 	dialog.canceled.connect(dialog.queue_free)
 	dialog.popup_centered_ratio(0.8)
+
+func life_action(parent:Control,title:String,enabled:bool,action:Callable) -> void:
+	var item:=make_button(parent,title)
+	item.disabled=not enabled
+	item.pressed.connect(func():
+		if action.call():
+			message=ledger.state["quote"]
+			if not save_blocked and not ledger.save_local():
+				message+=" (Save failed.)"
+		else:
+			message="Requirements not met."
+		refresh()
+		render_life(parent)
+	)
+
+func life_heading(parent:Control,title:String) -> void:
+	make_label(parent,title,24)
+
+func render_life(parent:Control) -> void:
+	for child in parent.get_children():
+		parent.remove_child(child)
+		child.queue_free()
+	life_heading(parent,"Permanent wealth · $"+ledger.cash.substr(0,40)+" · $"+str(ledger.income())+"/day")
+	for days in [1,7,30]:
+		var n:int=days
+		life_action(parent,"Advance "+str(n)+" simulated days",true,func(): return ledger.skip_days(n,now()))
+	for group in ["businesses","homes","cars"]:
+		life_heading(parent,group.capitalize())
+		for entry in ledger.catalog["shop"][group]:
+			var id:String=entry["id"]
+			var category:String=group
+			var owned:bool=id in ledger.state[group]
+			if not owned:
+				life_action(parent,entry["name"]+" · $"+str(int(entry["cost"])),Ledger.D.compare(ledger.cash,str(int(entry["cost"])))>=0,func(): return ledger.buy(category,id,now()))
+			elif group=="businesses":
+				var level:int=int(ledger.state["levels"].get(id,1))
+				var cost:int=int(entry["cost"])*level
+				life_action(parent,entry["name"]+" · level "+str(level)+( " MAX" if level==5 else " · upgrade $"+str(cost)),level<5 and Ledger.D.compare(ledger.cash,str(cost))>=0,func(): return ledger.upgrade(id,now()))
+			else:
+				make_label(parent,entry["name"]+" · owned",18)
+	life_heading(parent,"Together with Lucia")
+	var stage:int=int(ledger.state["stage"])
+	if stage<4:
+		life_action(parent,ledger.catalog["milestones"][stage]["name"],ledger.milestone_ready(),func(): return ledger.relationship_milestone(now()))
+	else:
+		make_label(parent,"Married · permanent",18)
+	for entry in ledger.catalog["dates"]:
+		var id:String=entry["id"]
+		life_action(parent,entry["name"]+" · $"+str(int(entry["cost"])),ledger.date_ready(entry),func(): return ledger.shared_date(id,now()))
+	if not ledger.state["completed"].has("legacy"):
+		life_action(parent,"Beyond the skyline · requires tower and maximum bond",ledger.legacy_ready(),func(): return ledger.legacy(now()))
+	life_heading(parent,"Family")
+	var family:int=int(ledger.state["family"])
+	if family<3:
+		var names:=["One last job","A clean break","Welcome home, Tomas"]
+		life_action(parent,names[family],ledger.family_ready(),func(): return ledger.family_next(now()))
+	else:
+		make_label(parent,"Family trust · $1,000,000/day forever",20)
+		for entry in ledger.catalog["familyEvents"]:
+			var id:String=entry["id"]
+			life_action(parent,entry["name"],true,func(): return ledger.family_memory(id,now()))
+
+func open_life() -> void:
+	if is_instance_valid(life_window):
+		return
+	ledger.settle(now())
+	life_window=Window.new()
+	life_window.title="Empire and family"
+	life_window.size=Vector2i(850,590)
+	add_child(life_window)
+	var scroll:=ScrollContainer.new()
+	life_window.add_child(scroll)
+	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var body:=VBoxContainer.new()
+	body.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	scroll.add_child(body)
+	life_window.close_requested.connect(func():
+		life_window.queue_free()
+		life_window=null
+		refresh()
+	)
+	render_life(body)
+	life_window.popup_centered()

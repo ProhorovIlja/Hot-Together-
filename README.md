@@ -1,4 +1,6 @@
-# Hot Together — v0.4.0 · Endless Together
+# Hot Together — v0.5.0-dev · Partners in crime
+
+**Development build, not a finished release.** See [release acceptance criteria](docs/RELEASE-GATE.md). Ten linked duo operations now lead toward the family finale. Run `node tests/regression.cjs` for the manual regression suite.
 
 A browser-first life RPG about building a future together on a tropical coast. Start at $0, pursue story opportunities, master skills, develop a relationship, collect vehicles and properties, and build a business empire.
 

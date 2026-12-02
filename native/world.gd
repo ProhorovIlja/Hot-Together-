@@ -1,8 +1,18 @@
 extends Node3D
 const Actor = preload("res://actor.gd")
 const Ledger = preload("res://ledger.gd")
+const CoastNav = preload("res://coast_nav.gd")
 var ledger = Ledger.new()
-var pair: Array[CharacterBody3D] = []
+var pair: Array[Actor] = []
+var navigator:=CoastNav.new()
+var obstacles:Array[Rect2]=[]
+var follow_path:=PackedVector3Array()
+var follow_goal:=Vector2i(999,999)
+var follow_index:=0
+var repath_time:=0.0
+var mission_window:Window
+var save_dialog:FileDialog
+var guide:Label
 var active := 0
 var camera: Camera3D
 var marker: Node3D
@@ -27,6 +37,7 @@ func _ready() -> void:
 	else:
 		ledger.save_local()
 	build_world()
+	navigator.configure(obstacles)
 	build_hud()
 	refresh()
 
@@ -119,6 +130,7 @@ func build_world() -> void:
 	marker.add_child(ring)
 
 func building(at: Vector3,size: Vector3,tint: Color) -> void:
+	obstacles.append(Rect2(Vector2(at.x-size.x/2,at.z-size.z/2),Vector2(size.x,size.z)))
 	box(at+Vector3(0,size.y/2,0),size,tint,true)
 	box(at+Vector3(0,size.y+0.12,0),Vector3(size.x+0.5,0.24,size.z+0.5),Color("#e4d7c6"))
 	for row in range(1,int(size.y/2)+1):
@@ -161,6 +173,7 @@ func build_hud() -> void:
 	balance = make_label(top,"",28)
 	objective = make_label(top,"",21)
 	status = make_label(top,"",18)
+	guide=make_label(top,"",18)
 	var movement := HBoxContainer.new()
 	root.add_child(movement)
 	movement.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
@@ -177,9 +190,7 @@ func build_hud() -> void:
 	var swap := make_button(actions,"Switch")
 	swap.pressed.connect(switch_partner)
 	interaction = make_button(actions,"Together")
-	interaction.pressed.connect(func(): interact(0))
-	var choice := make_button(top,"Alternative decision")
-	choice.pressed.connect(func(): interact(1))
+	interaction.pressed.connect(open_mission)
 	var collect_button := make_button(top,"Collect income")
 	collect_button.pressed.connect(collect_income)
 	var transfer := make_button(top,"Import browser save")
@@ -192,6 +203,9 @@ func build_hud() -> void:
 func switch_partner() -> void:
 	ledger.settle(now())
 	active = 1-active
+	follow_path.clear()
+	follow_goal=Vector2i(999,999)
+	repath_time=0.0
 	message = "Playing as " + ("Jason" if active==0 else "Lucia")
 	refresh()
 
@@ -226,7 +240,7 @@ func interact(choice:int=0) -> void:
 	refresh()
 
 func _physics_process(delta: float) -> void:
-	if pair.size()!=2 or controls.size()!=4 or is_instance_valid(life_window):
+	if pair.size()!=2 or controls.size()!=4 or is_instance_valid(life_window) or is_instance_valid(mission_window) or is_instance_valid(save_dialog):
 		return
 	var direction := Vector3.ZERO
 	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT) or controls[0].button_pressed:
@@ -240,17 +254,23 @@ func _physics_process(delta: float) -> void:
 	var leader = pair[active]
 	var companion = pair[1-active]
 	leader.walk(direction,delta)
-	var gap: Vector3 = leader.position-companion.position
-	gap.y = 0
-	companion.walk(gap.normalized() if gap.length()>1.65 else Vector3.ZERO,delta,1.10)
+	companion.walk(follow_direction(leader.position,companion.position,delta),delta,1.10)
 	var target: Vector3 = leader.position+Vector3(0,8.5,11)
 	camera.position = camera.position.lerp(target,1.0-exp(-delta*5.0))
 	camera.look_at(leader.position+Vector3(0,0.9,-1))
 	if ledger.completed < ledger.campaign().size():
 		var distance := int(leader.position.distance_to(marker.position))
 		interaction.text = "Together ("+str(distance)+"m)"
+		var offset:Vector3=marker.position-leader.position
+		var compass: String= "East" if offset.x>0 else "West"
+		if absf(offset.z)>absf(offset.x):
+			compass="North" if offset.z<0 else "South"
+		guide.text="Objective: "+compass+" · "+str(distance)+"m · Partner "+str(int(companion.position.distance_to(leader.position)))+"m"
+		interaction.disabled=not pair_at_marker()
 	else:
 		interaction.text = "Together"
+		interaction.disabled=false
+		guide.text="Free exploration · all paired operations completed"
 
 func _notification(what: int) -> void:
 	if not is_node_ready():
@@ -273,7 +293,10 @@ func collect_income() -> void:
 	refresh()
 
 func open_import() -> void:
+	if is_instance_valid(save_dialog):
+		return
 	var dialog:=FileDialog.new()
+	save_dialog=dialog
 	dialog.file_mode=FileDialog.FILE_MODE_OPEN_FILE
 	dialog.access=FileDialog.ACCESS_FILESYSTEM
 	dialog.add_filter("*.json","Shared browser save")
@@ -293,7 +316,10 @@ func open_import() -> void:
 	dialog.popup_centered_ratio(0.8)
 
 func open_export() -> void:
+	if is_instance_valid(save_dialog):
+		return
 	var dialog:=FileDialog.new()
+	save_dialog=dialog
 	dialog.file_mode=FileDialog.FILE_MODE_SAVE_FILE
 	dialog.access=FileDialog.ACCESS_FILESYSTEM
 	dialog.add_filter("*.json","Shared save")
@@ -378,7 +404,7 @@ func render_life(parent:Control) -> void:
 			life_action(parent,entry["name"],true,func(): return ledger.family_memory(id,now()))
 
 func open_life() -> void:
-	if is_instance_valid(life_window):
+	if is_instance_valid(life_window) or is_instance_valid(mission_window) or is_instance_valid(save_dialog):
 		return
 	ledger.settle(now())
 	life_window=Window.new()
@@ -398,3 +424,81 @@ func open_life() -> void:
 	)
 	render_life(body)
 	life_window.popup_centered()
+
+func follow_direction(leader:Vector3,companion:Vector3,delta:float) -> Vector3:
+	var gap:=leader-companion
+	gap.y=0
+	if gap.length()<=1.55:
+		follow_path.clear()
+		follow_goal=Vector2i(999,999)
+		return Vector3.ZERO
+	repath_time=maxf(0.0,repath_time-delta)
+	var cell:=navigator.nearest(leader)
+	if follow_path.is_empty() or (repath_time<=0.0 and cell!=follow_goal):
+		follow_path=navigator.route(companion,leader)
+		follow_goal=cell
+		follow_index=0
+		repath_time=0.30
+	while follow_index<follow_path.size():
+		var offset:=follow_path[follow_index]-companion
+		offset.y=0
+		if offset.length()>0.45:
+			return offset.normalized()
+		follow_index+=1
+	# Stay put rather than pushing through a blocked wall.
+	return Vector3.ZERO
+
+func pair_at_marker() -> bool:
+	return pair.size()==2 and pair[0].position.distance_to(marker.position)<=3.0 and pair[1].position.distance_to(marker.position)<=3.0
+
+func close_mission() -> void:
+	if is_instance_valid(mission_window):
+		mission_window.queue_free()
+		mission_window=null
+
+func open_mission() -> void:
+	if is_instance_valid(mission_window) or is_instance_valid(life_window) or is_instance_valid(save_dialog):
+		return
+	if ledger.completed>=ledger.campaign().size():
+		interact()
+		return
+	if not pair_at_marker():
+		message="Bring both partners to the marker."
+		refresh()
+		return
+	ledger.settle(now())
+	if not ledger.ready(ledger.completed):
+		message="Operation locked. Grow permanent income first."
+		refresh()
+		return
+	var op:Dictionary=ledger.campaign()[ledger.completed]
+	var index:int=ledger.completed
+	mission_window=Window.new()
+	mission_window.title=op["name"]
+	mission_window.size=Vector2i(800,450)
+	add_child(mission_window)
+	var margin:=MarginContainer.new()
+	mission_window.add_child(margin)
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for edge in ["left","right","top","bottom"]:
+		margin.add_theme_constant_override("margin_"+edge,24)
+	var body:=VBoxContainer.new()
+	margin.add_child(body)
+	body.add_theme_constant_override("separation",12)
+	var intro:=make_label(body,op["desc"],23)
+	intro.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	var dialogue:=make_label(body,"Lucia: "+op["line"],20)
+	dialogue.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	make_label(body,"Reward $"+str(int(op["reward"]))+" · +$"+str(int(op["rate"]))+"/day permanently",19)
+	for i in range(op["choices"].size()):
+		var choice:int=i
+		var button:=make_button(body,op["choices"][i]["title"])
+		button.pressed.connect(func():
+			if ledger.completed==index and pair_at_marker():
+				close_mission()
+				interact(choice)
+		)
+	var back:=make_button(body,"Return without choosing")
+	back.pressed.connect(close_mission)
+	mission_window.close_requested.connect(close_mission)
+	mission_window.popup_centered()

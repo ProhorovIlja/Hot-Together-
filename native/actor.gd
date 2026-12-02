@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 var visual: Node3D
 var legs: Array[Node3D]=[]
+var arms:Array[Node3D]=[]
 var phase:=0.0
 
 func setup_actor(title: String,tint: Color) -> void:
@@ -26,7 +27,11 @@ func setup_actor(title: String,tint: Color) -> void:
 		part(leg,Vector3(0,-0.36,0),Vector3(0.20,0.72,0.22),Color("#26394a"))
 		part(leg,Vector3(0,-0.77,-0.055),Vector3(0.23,0.17,0.34),Color("#202027"))
 		legs.append(leg)
-		part(visual,Vector3(side*0.32,1.22,0),Vector3(0.16,0.46,0.17),Color("#bc896d"))
+		var arm:=Node3D.new()
+		visual.add_child(arm)
+		arm.position=Vector3(side*0.32,1.44,0)
+		part(arm,Vector3(0,-0.22,0),Vector3(0.16,0.46,0.17),Color("#bc896d"))
+		arms.append(arm)
 	var tag:=Label3D.new()
 	tag.text=title
 	tag.position.y=2.15
@@ -58,3 +63,4 @@ func walk(direction: Vector3,delta: float,pace:=1.0) -> void:
 	var swing:=sin(phase)*minf(planar/4.5,1)*0.65
 	for i in range(legs.size()):
 		legs[i].rotation.x=lerpf(legs[i].rotation.x,swing*(1 if i==0 else -1),minf(delta*15,1))
+		arms[i].rotation.x=-legs[i].rotation.x*0.7

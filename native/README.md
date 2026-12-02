@@ -7,3 +7,6 @@ Manual tests: godot --headless --path native --script res://tests/ledger_test.gd
 
 ## Native empire and family integration
 Native source now includes purchasing all existing businesses, homes and cars, five-stage business income progression, eight shared dates, four relationship milestones, legacy and three family finale chapters with Tomas, five family memories and family trust income. These are currently menu interactions in the native scene, not animated cinematic scenes. Shared browser catalog and save version remain v5. Native tests expanded but not run. The manual-only GitHub workflow example remains inactive.
+
+## Companion navigation and mission presentation
+Grid A* navigation uses expanded building footprints, prevents diagonal corner cutting and follows the active partner. A mission dialog shows actual branch choices and permanent reward, with a two-character proximity gate. Native navigation test added to the manual build script. Independent JavaScript four-neighbor reachability check passed for all ten targets and an obstacle detour; Godot tests remain unexecuted. Procedural arm swing added. No automatic workflow activated.

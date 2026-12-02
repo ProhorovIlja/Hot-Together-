@@ -48,8 +48,9 @@ node tests/regression.cjs | tee "$out/browser-tests.log"
 "$godot" --version | tee "$out/godot-version.log"
 "$godot" --headless --path "$tools_dir/project" --editor --import --quit 2>&1 | tee "$out/native-import.log"
 "$godot" --headless --path "$tools_dir/project" --script res://tests/ledger_test.gd 2>&1 | tee "$out/native-tests.log"
+"$godot" --headless --path "$tools_dir/project" --script res://tests/navigation_test.gd 2>&1 | tee "$out/navigation-tests.log"
 "$godot" --headless --path "$tools_dir/project" --quit-after 120 2>&1 | tee "$out/native-smoke.log"
-if grep -E 'SCRIPT ERROR:|Parse Error:|Failed to load script|^ERROR:' "$out/native-import.log" "$out/native-tests.log" "$out/native-smoke.log"; then
+if grep -E 'SCRIPT ERROR:|Parse Error:|Failed to load script|^ERROR:' "$out/native-import.log" "$out/native-tests.log" "$out/navigation-tests.log" "$out/native-smoke.log"; then
   echo "Native validation failed" >&2; exit 1
 fi
 "$godot" --headless --path "$tools_dir/project" --export-debug "Android ARM64" "$out/Hot-Together-development-arm64.apk" 2>&1 | tee "$out/android-export.log"

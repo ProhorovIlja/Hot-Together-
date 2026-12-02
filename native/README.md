@@ -1,11 +1,6 @@
-# Native 3D development foundation
-Godot 4.4+ GDScript project using Mobile renderer. Open project.godot. Use WASD/arrows or on-screen controls; Switch changes the playable partner, Together completes objectives when both are close. Three prototype operations in a small coastal environment, two procedural articulated characters, collision, follow camera, companion movement, local progression and elapsed income.
+# Native shared campaign — development
+The native Godot scene now consumes a catalog extracted from the browser game (10 partner operations, reward rates and legacy income sources). Its wallet and earned balances use decimal strings and integer arithmetic, with millisecond offline settlement and no artificial gameplay balance cap. Imports accept up to 4096 digits. The browser v5 JSON format is retained; native saves use a new file, leaving the previous native demonstration save untouched. The old native three-operation demonstration is not migrated. Use one active save at a time; importing copies into another installation does not synchronize them, and playing both can fork progression. Transfer the latest exported save only.
 
-No production assets or external dependencies. All geometry is original primitive geometry, not realistic art. Native save is separate from the existing HTML build, capped at 9 quadrillion dollars (64-bit implementation) and not yet a replacement for the arbitrary-precision browser ledger. No background processing, schedules, network or telemetry. No Android APK or performance claims.
+Godot FileDialog import/export is provided, but Android storage access, browser full-schema roundtrips, graphics, navigation, Android build, native tests and device QA have not been executed. The validator covers fields used by the native economy, not every browser-only field. Native campaign choices are exposed via Together and Alternative decision, while the existing browser activities and family finale remain browser-only. No background processing or scheduled jobs.
 
-Manual validation when Godot is available:
-- godot --headless --path native --editor --import --quit
-- godot --headless --path native --script res://tests/ledger_test.gd
-- Run the scene on desktop, then configure Android export: https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_android.html
-
-Current blockers: Godot runtime and Android SDK unavailable in the authoring environment; GDScript and rendering not executed, export preset/signing and device QA not done. Companion steering has no obstacle navigation. Next integrate the full campaign and shared saves, replace procedural geometry with licensed art, add navigation and animation rigs, tune on device. No finished release until all release gates are satisfied.
+Manual tests: godot --headless --path native --script res://tests/ledger_test.gd. Native geometry is still procedural and not production art. No release.

@@ -15,12 +15,12 @@ var save_blocked := false
 var message := ""
 
 func now() -> int:
-	return int(Time.get_unix_time_from_system())
+	return int(Time.get_unix_time_from_system()*1000.0)
 
 func _ready() -> void:
 	save_blocked = not ledger.load_local()
-	var paid: int = ledger.settle(now())
-	message = "Recovered income: $" + str(paid) if paid > 0 else "Explore together."
+	var paid: String = ledger.settle(now())
+	message = "Recovered income: $" + str(paid) if paid != "0" else "Explore together."
 	if save_blocked:
 		message = "Save unreadable. Existing file preserved."
 	else:
@@ -176,36 +176,47 @@ func build_hud() -> void:
 	var swap := make_button(actions,"Switch")
 	swap.pressed.connect(switch_partner)
 	interaction = make_button(actions,"Together")
-	interaction.pressed.connect(interact)
+	interaction.pressed.connect(func(): interact(0))
+	var choice := make_button(top,"Alternative decision")
+	choice.pressed.connect(func(): interact(1))
+	var collect_button := make_button(top,"Collect income")
+	collect_button.pressed.connect(collect_income)
+	var transfer := make_button(top,"Import browser save")
+	transfer.pressed.connect(open_import)
+	var export_button := make_button(top,"Export shared save")
+	export_button.pressed.connect(open_export)
 
 func switch_partner() -> void:
+	ledger.settle(now())
 	active = 1-active
 	message = "Playing as " + ("Jason" if active==0 else "Lucia")
 	refresh()
 
 func refresh() -> void:
-	if ledger.completed < Ledger.MISSIONS.size():
-		var mission: Dictionary = Ledger.MISSIONS[ledger.completed]
+	if ledger.completed < ledger.campaign().size():
+		var mission: Dictionary = ledger.campaign()[ledger.completed]
 		marker.visible = true
-		marker.position = mission["target"]+Vector3(0,0.10,0)
+		marker.position = Vector3(float(mission["target"][0]),0.10,float(mission["target"][1]))
 		objective.text = "NEXT: "+mission["name"]+" · reach the gold marker together"
 	else:
 		marker.visible = false
-		objective.text = "All native demonstration operations complete"
+		objective.text = "All ten partner operations complete"
 	status.text = message
 	balance.text = "$"+str(ledger.cash)+"  •  $"+str(ledger.income())+"/day"
 
-func interact() -> void:
-	if ledger.completed >= Ledger.MISSIONS.size():
+func interact(choice:int=0) -> void:
+	if ledger.completed >= ledger.campaign().size():
 		message = "Lucia: We make a pretty good team."
 	elif pair[0].position.distance_to(marker.position)>3.0 or pair[1].position.distance_to(marker.position)>3.0:
 		message = "Bring both partners to the marker."
 	else:
-		var mission: Dictionary = Ledger.MISSIONS[ledger.completed]
-		if ledger.complete(ledger.completed,now()):
-			message = mission["line"]
+		var mission: Dictionary = ledger.campaign()[ledger.completed]
+		if ledger.complete(ledger.completed,now(),choice):
+			message = mission["line"]+" · "+mission["choices"][choice]["reply"]
 			if not save_blocked and not ledger.save_local():
 				message += " (Save failed.)"
+		else:
+			message = "Operation locked. Collect permanent income first."
 	refresh()
 
 func _physics_process(delta: float) -> void:
@@ -229,7 +240,7 @@ func _physics_process(delta: float) -> void:
 	var target: Vector3 = leader.position+Vector3(0,8.5,11)
 	camera.position = camera.position.lerp(target,1.0-exp(-delta*5.0))
 	camera.look_at(leader.position+Vector3(0,0.9,-1))
-	if ledger.completed < Ledger.MISSIONS.size():
+	if ledger.completed < ledger.campaign().size():
 		var distance := int(leader.position.distance_to(marker.position))
 		interaction.text = "Together ("+str(distance)+"m)"
 	else:
@@ -247,3 +258,54 @@ func _notification(what: int) -> void:
 		if not save_blocked:
 			ledger.save_local()
 		refresh()
+
+func collect_income() -> void:
+	var paid:String=ledger.settle(now())
+	message="Collected $"+paid
+	if not save_blocked and not ledger.save_local():
+		message+=" (Save failed.)"
+	refresh()
+
+func open_import() -> void:
+	var dialog:=FileDialog.new()
+	dialog.file_mode=FileDialog.FILE_MODE_OPEN_FILE
+	dialog.access=FileDialog.ACCESS_FILESYSTEM
+	dialog.add_filter("*.json","Shared browser save")
+	add_child(dialog)
+	dialog.file_selected.connect(func(path:String):
+		var f:=FileAccess.open(path,FileAccess.READ)
+		if f!=null and f.get_length()<=100000 and ledger.restore(JSON.parse_string(f.get_as_text())):
+			save_blocked=false
+			ledger.settle(now())
+			message="Imported shared save." if ledger.save_local() else "Imported in memory; save failed."
+		else:
+			message="Invalid shared v5 save. Existing progress preserved."
+		refresh()
+		dialog.queue_free()
+	)
+	dialog.canceled.connect(dialog.queue_free)
+	dialog.popup_centered_ratio(0.8)
+
+func open_export() -> void:
+	var dialog:=FileDialog.new()
+	dialog.file_mode=FileDialog.FILE_MODE_SAVE_FILE
+	dialog.access=FileDialog.ACCESS_FILESYSTEM
+	dialog.add_filter("*.json","Shared save")
+	dialog.current_file="hot-together-save.json"
+	add_child(dialog)
+	dialog.file_selected.connect(func(path:String):
+		ledger.settle(now())
+		if not save_blocked:
+			ledger.save_local()
+		var f:=FileAccess.open(path,FileAccess.WRITE)
+		if f!=null:
+			f.store_string(JSON.stringify(ledger.snapshot()))
+			f.close()
+			message="Exported shared save."
+		else:
+			message="Export failed."
+		refresh()
+		dialog.queue_free()
+	)
+	dialog.canceled.connect(dialog.queue_free)
+	dialog.popup_centered_ratio(0.8)

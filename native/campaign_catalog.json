@@ -1,0 +1,615 @@
+{
+  "initial": {
+    "version": 5,
+    "minutes": 480,
+    "cash": 0,
+    "lifetime": 0,
+    "wallet": "0",
+    "earned": "0",
+    "lastIncome": 0,
+    "carry": 0,
+    "farmed": [],
+    "family": 0,
+    "familyMemories": [],
+    "partnerOps": {},
+    "driveMedals": {},
+    "garageMods": {},
+    "selectedCar": null,
+    "location": "home",
+    "skills": {
+      "mechanics": 100,
+      "driving": 100,
+      "fitness": 100,
+      "charisma": 100,
+      "business": 100,
+      "street": 100
+    },
+    "bonds": {
+      "affection": 35,
+      "trust": 45,
+      "respect": 40,
+      "chemistry": 40,
+      "partnership": 25
+    },
+    "businesses": [],
+    "cars": [],
+    "homes": [],
+    "levels": {},
+    "completed": {},
+    "memories": [],
+    "awards": [],
+    "log": [
+      "A new life begins with an empty wallet."
+    ],
+    "quote": "We have to start somewhere. Let's figure it out together.",
+    "stage": 0,
+    "contracts": 0,
+    "episodes": {},
+    "medals": {},
+    "race": null
+  },
+  "campaign": [
+    {
+      "id": "reunion",
+      "name": "The price of freedom",
+      "setting": "Keys · Brian's dock",
+      "req": 0,
+      "reward": 2000,
+      "rate": 600,
+      "desc": "Brian offers a partnership with a crew neither of you trusts. Lucia notices the contract puts all the risk on Jason.",
+      "line": "We do this together. Or not at all.",
+      "choices": [
+        {
+          "title": "Negotiate equal terms",
+          "reply": "Brian agrees to put both names on the deal."
+        },
+        {
+          "title": "Reject the crew and take an independent contract",
+          "reply": "Lucia finds another buyer. Brian respects the decision."
+        }
+      ],
+      "target": [
+        -19,
+        -12
+      ]
+    },
+    {
+      "id": "neon",
+      "name": "Neon debt",
+      "setting": "Vice district · After hours",
+      "req": 1000,
+      "reward": 5500,
+      "rate": 1800,
+      "desc": "An old rival claims a nightclub owes him money. The owner asks you to resolve the dispute before opening night.",
+      "line": "I know when someone is trying to play us.",
+      "choices": [
+        {
+          "title": "Back the owner in a tense meeting",
+          "reply": "The owner makes you permanent partners."
+        },
+        {
+          "title": "Broker a deal between the rival and the owner",
+          "reply": "Both sides accept; your reputation spreads."
+        }
+      ],
+      "target": [
+        18,
+        -18
+      ]
+    },
+    {
+      "id": "highway",
+      "name": "A fast exit",
+      "setting": "Coastal highway · Dusk",
+      "req": 5000,
+      "reward": 14000,
+      "rate": 4500,
+      "desc": "A high-stakes fictional getaway ends at an abandoned roadside diner. A familiar car is already waiting.",
+      "line": "You drive. I'll watch our backs. Then we switch.",
+      "choices": [
+        {
+          "title": "Trust Lucia's judgment",
+          "reply": "Lucia recognizes an ally and turns the encounter around."
+        },
+        {
+          "title": "Let Jason talk to the waiting contact",
+          "reply": "Jason gets the truth without a confrontation."
+        }
+      ],
+      "target": [
+        0,
+        20
+      ]
+    },
+    {
+      "id": "port",
+      "name": "The waterfront betrayal",
+      "setting": "Port district · Rain",
+      "req": 15000,
+      "reward": 38000,
+      "rate": 12000,
+      "desc": "A business partner sells your names to a rival. Brian offers to handle it; Lucia wants a different future.",
+      "line": "I'm not going to spend my life cleaning up other people's mess.",
+      "choices": [
+        {
+          "title": "Expose the betrayal to the crew",
+          "reply": "The crew cuts ties with the traitor."
+        },
+        {
+          "title": "End the partnership and buy out the legitimate contracts",
+          "reply": "Your independent business network becomes stronger."
+        }
+      ],
+      "target": [
+        -24,
+        4
+      ]
+    },
+    {
+      "id": "spotlight",
+      "name": "Under the spotlight",
+      "setting": "Vice rooftop · Midnight",
+      "req": 45000,
+      "reward": 90000,
+      "rate": 30000,
+      "desc": "A wealthy promoter offers you a public role in his empire. His generosity comes with strings.",
+      "line": "I don't want to be anybody's decoration.",
+      "choices": [
+        {
+          "title": "Give Lucia the lead at the meeting",
+          "reply": "Lucia negotiates a deal on your terms."
+        },
+        {
+          "title": "Walk away and launch your own event",
+          "reply": "The launch draws a crowd and attracts independent investors."
+        }
+      ],
+      "target": [
+        12,
+        -12
+      ]
+    },
+    {
+      "id": "crossroads",
+      "name": "The crossroads",
+      "setting": "Oceanview hills · Sunrise",
+      "req": 100000,
+      "reward": 220000,
+      "rate": 70000,
+      "desc": "A rival offers a fortune to turn against Brian. Your friends want an answer before the city wakes.",
+      "line": "Money's great. Being able to look at each other matters more.",
+      "choices": [
+        {
+          "title": "Refuse and protect the friendship",
+          "reply": "Brian remembers your loyalty."
+        },
+        {
+          "title": "Arrange a peaceful separation from the rival",
+          "reply": "The rival agrees to leave your business alone."
+        }
+      ],
+      "target": [
+        -12,
+        26
+      ]
+    },
+    {
+      "id": "storm",
+      "name": "Storm over Leonida",
+      "setting": "Grassrivers · Thunder",
+      "req": 300000,
+      "reward": 550000,
+      "rate": 180000,
+      "desc": "A storm traps your crew in a remote hideout. The night's plans fall apart. Everyone looks to you.",
+      "line": "Forget the money for a second. Everybody gets home.",
+      "choices": [
+        {
+          "title": "Put the crew first",
+          "reply": "Everyone makes it back; the crew offers permanent support."
+        },
+        {
+          "title": "Give Lucia command of the rescue scene",
+          "reply": "Lucia leads the group home and wins their trust."
+        }
+      ],
+      "target": [
+        28,
+        4
+      ]
+    },
+    {
+      "id": "empire",
+      "name": "The city is listening",
+      "setting": "Vice waterfront · Evening",
+      "req": 800000,
+      "reward": 1500000,
+      "rate": 450000,
+      "desc": "Investors offer to turn your underground reputation into legitimate holdings. A rival attempts to sabotage the negotiations.",
+      "line": "I want something that will still be ours when we're old.",
+      "choices": [
+        {
+          "title": "Present a transparent business plan",
+          "reply": "The investors accept the independent structure."
+        },
+        {
+          "title": "Let your allies publicly vouch for you",
+          "reply": "The city's business owners stand beside you."
+        }
+      ],
+      "target": [
+        8,
+        24
+      ]
+    },
+    {
+      "id": "lastdeal",
+      "name": "The final gamble",
+      "setting": "Private marina · Night",
+      "req": 2000000,
+      "reward": 3500000,
+      "rate": 1100000,
+      "desc": "The last loose end from your old life returns with an ultimatum. The two of you have enough money to leave, if you can settle it.",
+      "line": "No more running, Jason. We finish this together.",
+      "choices": [
+        {
+          "title": "Resolve the conflict through an independent mediator",
+          "reply": "The dispute ends in a binding settlement."
+        },
+        {
+          "title": "Stand together and reject the ultimatum",
+          "reply": "The rival loses their leverage and backs down."
+        }
+      ],
+      "target": [
+        -29,
+        -20
+      ]
+    },
+    {
+      "id": "freedom",
+      "name": "Nothing left to prove",
+      "setting": "Waterfront villa · Dawn",
+      "req": 5000000,
+      "reward": 7500000,
+      "rate": 2500000,
+      "desc": "Your legitimate businesses are secure. The old crew gathers for one final farewell. Lucia has a surprise: a photograph of the home she wants for your family.",
+      "line": "We can finally choose what happens next.",
+      "choices": [
+        {
+          "title": "Plan a quiet family future",
+          "reply": "You choose a home away from the noise."
+        },
+        {
+          "title": "Host a farewell for the people who helped you",
+          "reply": "Your friends celebrate the life you built together."
+        }
+      ],
+      "target": [
+        23,
+        20
+      ]
+    }
+  ],
+  "missions": [
+    {
+      "id": "start",
+      "pay": [
+        600,
+        850
+      ]
+    },
+    {
+      "id": "garage",
+      "pay": [
+        3200,
+        2600
+      ]
+    },
+    {
+      "id": "first",
+      "pay": [
+        4000,
+        5500
+      ]
+    },
+    {
+      "id": "race",
+      "pay": [
+        16000,
+        12500
+      ]
+    },
+    {
+      "id": "home",
+      "pay": [
+        5000,
+        3500
+      ]
+    },
+    {
+      "id": "club",
+      "pay": [
+        85000,
+        65000
+      ]
+    },
+    {
+      "id": "empire",
+      "pay": [
+        450000,
+        600000
+      ]
+    },
+    {
+      "id": "legacy",
+      "pay": [
+        2000000,
+        2000000
+      ]
+    },
+    {
+      "id": "favor",
+      "pay": [
+        1800,
+        2200
+      ]
+    },
+    {
+      "id": "rival",
+      "pay": [
+        9500,
+        8000
+      ]
+    },
+    {
+      "id": "festival",
+      "pay": [
+        7500,
+        8500
+      ]
+    },
+    {
+      "id": "run",
+      "pay": [
+        4200,
+        3800
+      ]
+    },
+    {
+      "id": "past",
+      "pay": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "dealership",
+      "pay": [
+        38000,
+        45000
+      ]
+    },
+    {
+      "id": "competition",
+      "pay": [
+        22000,
+        28000
+      ]
+    },
+    {
+      "id": "escape",
+      "pay": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "artist",
+      "pay": [
+        90000,
+        120000
+      ]
+    },
+    {
+      "id": "next",
+      "pay": [
+        750000,
+        650000
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "id": "wash",
+      "pay": 220
+    },
+    {
+      "id": "dock",
+      "pay": 480
+    },
+    {
+      "id": "delivery",
+      "pay": 350
+    },
+    {
+      "id": "repair",
+      "pay": 620
+    },
+    {
+      "id": "skilled",
+      "pay": 2400
+    },
+    {
+      "id": "race",
+      "pay": 1100
+    },
+    {
+      "id": "host",
+      "pay": 1600
+    },
+    {
+      "id": "deal",
+      "pay": 8500
+    },
+    {
+      "id": "yacht",
+      "pay": 24000
+    }
+  ],
+  "episodes": [
+    {
+      "id": "keys",
+      "reward": 2200,
+      "choices": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "cal",
+      "reward": 1600,
+      "choices": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "chrome",
+      "reward": 8500,
+      "choices": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "night",
+      "reward": 18000,
+      "choices": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "mercer",
+      "reward": 42000,
+      "choices": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "homecoming",
+      "reward": 0,
+      "choices": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "showdown",
+      "reward": 350000,
+      "choices": [
+        2,
+        2
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "id": "keys",
+      "prize": 900
+    },
+    {
+      "id": "vice",
+      "prize": 6500
+    },
+    {
+      "id": "hills",
+      "prize": 25000
+    },
+    {
+      "id": "champion",
+      "prize": 120000
+    }
+  ],
+  "routes": [
+    {
+      "id": "keysCruise",
+      "rate": 400
+    },
+    {
+      "id": "neonRun",
+      "rate": 2100
+    },
+    {
+      "id": "portRun",
+      "rate": 6000
+    },
+    {
+      "id": "hillRun",
+      "rate": 22000
+    },
+    {
+      "id": "islandRun",
+      "rate": 85000
+    },
+    {
+      "id": "champRun",
+      "rate": 350000
+    }
+  ],
+  "businesses": [
+    {
+      "id": "vending",
+      "income": 120
+    },
+    {
+      "id": "rental",
+      "income": 650
+    },
+    {
+      "id": "wash",
+      "income": 2100
+    },
+    {
+      "id": "garage",
+      "income": 5500
+    },
+    {
+      "id": "apartments",
+      "income": 14000
+    },
+    {
+      "id": "club",
+      "income": 32000
+    },
+    {
+      "id": "marina",
+      "income": 70000
+    },
+    {
+      "id": "resort",
+      "income": 210000
+    },
+    {
+      "id": "tower",
+      "income": 650000
+    }
+  ],
+  "cars": [
+    "bike",
+    "compact",
+    "coupe",
+    "luxury",
+    "super",
+    "hyper"
+  ],
+  "homes": [
+    "apartment",
+    "house",
+    "villa",
+    "penthouse",
+    "island"
+  ]
+}
